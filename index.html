@@ -11,7 +11,7 @@
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const columns = {benchmark:'Benchmark',task:'Task',port:'Port status',official:'Official donor-reset eval',policy:'Script-policy verdict',wins:'Wins/starts',status:'Overall status',note:'Note'};
+const columns = {benchmark:'Benchmark',task:'Task',workspace:'Workspace match',reset:'Reset pass k/n',penetration:'Max reset penetration (mm)',predicate:'Success predicate pos/neg',verification_notes:'Verification notes',port:'Port status',official:'Official donor-reset eval',policy:'Script-policy verdict',wins:'Wins/starts',status:'Overall status',note:'Note'};
 const tones = {'已验证':'verified','失败':'failed','部分':'partial','未验证':'pending'};
 let rows = [];
 function element(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
@@ -19,7 +19,7 @@ function badge(status){const el=element('span',status);el.className='badge '+ton
 function openTask(row){
   $('bench').textContent=row.benchmark;$('title').textContent=row.task;$('badge').replaceChildren(badge(row.status));
   $('facts').replaceChildren();
-  for(const key of ['port','official','policy','wins']) $('facts').append(element('dt',columns[key]),element('dd',row[key]));
+  for(const key of ['workspace','reset','penetration','predicate','verification_notes','port','official','policy','wins']) $('facts').append(element('dt',columns[key]),element('dd',row[key]));
   $('note').textContent=row.note==='—'?'No note supplied.':row.note;
   $('media').replaceChildren();
   for(const film of row.videos){
